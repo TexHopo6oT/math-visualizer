@@ -26,6 +26,138 @@
       --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
+    body.theme-gray {
+      --bg: #26292e;
+      --panel: #30343b;
+      --panel-elev: #393e47;
+      --border: #4e5563;
+      --text: #f1f3f5;
+      --muted: #b5bdc9;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.18);
+    }
+
+    body.theme-gray .stage-wrap {
+      background: radial-gradient(circle at 50% 45%, #32363e 0%, #23262b 100%);
+    }
+
+    body.theme-gray .brand-badge,
+    body.theme-gray .zoom-controls,
+    body.theme-gray .legend-pill,
+    body.theme-gray .hint-pill {
+      background: rgba(48, 52, 59, 0.9);
+    }
+
+    body.theme-gray .matrix-bracket,
+    body.theme-gray .analysis-note,
+    body.theme-gray .analysis-row {
+      background: rgba(38, 41, 46, 0.65);
+    }
+
+    body.theme-gray .btn:hover,
+    body.theme-gray .preset-btn:hover {
+      background: #434954;
+      border-color: #636c7d;
+    }
+
+    body.theme-gray .toast {
+      background: #393e47;
+    }
+
+    .icon-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mat-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .mat-elem-tag {
+      position: absolute;
+      left: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .mat-input-wrap .mat-input {
+      padding-left: 18px;
+      width: 88px;
+    }
+
+    .preset-sublabel {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 2px 0 6px;
+      display: block;
+    }
+
+    .preset-sublabel.spaced {
+      margin-top: 10px;
+    }
+
+    .degenerate-flag {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.65);
+      color: #fcd34d;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .degenerate-flag.visible {
+      display: flex;
+    }
+
+    .export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .guide-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 10px;
+      background: rgba(11, 16, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    body.theme-gray .guide-box {
+      background: rgba(38, 41, 46, 0.7);
+    }
+
+    .guide-box.open {
+      display: block;
+    }
+
+    .guide-box ol {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .guide-box strong {
+      color: var(--text);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -654,6 +786,8 @@
           </div>
         </div>
         <div class="zoom-controls">
+          <button class="icon-btn" id="btnViewMode" title="Переключить режим Наложение / До и После">До | После</button>
+          <button class="icon-btn" id="btnTheme" title="Переключить тему оформления">Серая тема</button>
           <button class="icon-btn" id="btnZoomIn" title="Приблизить">+</button>
           <button class="icon-btn" id="btnZoomOut" title="Отдалить">−</button>
           <button class="icon-btn" id="btnResetView" title="Центрировать камеру">1:1</button>
@@ -690,13 +824,25 @@
           <div class="matrix-bracket">
             <div class="mat-cell">
               <span class="col-tag col-i">î (столбец 1)</span>
-              <input type="number" step="0.1" id="inA" class="mat-input col-i-input" value="2" aria-label="Элемент a11" />
-              <input type="number" step="0.1" id="inC" class="mat-input col-i-input" value="0.5" aria-label="Элемент a21" />
+              <div class="mat-input-wrap">
+                <span class="mat-elem-tag">a</span>
+                <input type="number" step="0.1" id="inA" class="mat-input col-i-input" value="2" aria-label="Элемент a (a11)" />
+              </div>
+              <div class="mat-input-wrap">
+                <span class="mat-elem-tag">c</span>
+                <input type="number" step="0.1" id="inC" class="mat-input col-i-input" value="0.5" aria-label="Элемент c (a21)" />
+              </div>
             </div>
             <div class="mat-cell">
               <span class="col-tag col-j">ĵ (столбец 2)</span>
-              <input type="number" step="0.1" id="inB" class="mat-input col-j-input" value="1" aria-label="Элемент a12" />
-              <input type="number" step="0.1" id="inD" class="mat-input col-j-input" value="1.5" aria-label="Элемент a22" />
+              <div class="mat-input-wrap">
+                <span class="mat-elem-tag">b</span>
+                <input type="number" step="0.1" id="inB" class="mat-input col-j-input" value="1" aria-label="Элемент b (a12)" />
+              </div>
+              <div class="mat-input-wrap">
+                <span class="mat-elem-tag">d</span>
+                <input type="number" step="0.1" id="inD" class="mat-input col-j-input" value="1.5" aria-label="Элемент d (a22)" />
+              </div>
             </div>
           </div>
         </div>
@@ -732,6 +878,14 @@
         <div class="card-header">
           <span class="card-title">Типовые преобразования</span>
         </div>
+        <span class="preset-sublabel">Базовые шаблоны</span>
+        <div class="presets-grid">
+          <button class="preset-btn" data-preset="rot90">Поворот 90° <span class="preset-tag">0,-1;1,0</span></button>
+          <button class="preset-btn" data-preset="scaleX2">Растяжение X×2 <span class="preset-tag">2,0;0,1</span></button>
+          <button class="preset-btn" data-preset="shear1">Сдвиг (x+y) <span class="preset-tag">1,1;0,1</span></button>
+          <button class="preset-btn" data-preset="degenerate">Вырождение <span class="preset-tag">1,1;1,1</span></button>
+        </div>
+        <span class="preset-sublabel spaced">Дополнительные</span>
         <div class="presets-grid">
           <button class="preset-btn" data-preset="rot45">Поворот 45° <span class="preset-tag">SO(2)</span></button>
           <button class="preset-btn" data-preset="shear">Сдвиг (Shear) <span class="preset-tag">det=1</span></button>
@@ -773,6 +927,7 @@
         <div class="toggles-grid">
           <label class="toggle-label"><input type="checkbox" id="chkGrid" checked /> Сетка T(Z²)</label>
           <label class="toggle-label"><input type="checkbox" id="chkOrigGrid" checked /> Исходная сетка</label>
+          <label class="toggle-label"><input type="checkbox" id="chkOrigBasis" checked /> Базис «До» (e₁, e₂)</label>
           <label class="toggle-label"><input type="checkbox" id="chkEigen" checked /> Собств. оси</label>
           <label class="toggle-label"><input type="checkbox" id="chkSVD" /> Оси SVD (σ₁, σ₂)</label>
         </div>
@@ -805,6 +960,10 @@
           </div>
         </div>
 
+        <div class="degenerate-flag" id="degenerateFlag" role="status">
+          ⚠ Вырожденное преобразование (det A = 0)
+        </div>
+
         <div class="analysis-note" id="detMeaning">
           Площадь увеличивается в 2.50×, ориентация пространства сохранена.
         </div>
@@ -826,6 +985,24 @@
             <span class="analysis-key">Число обусл. κ(A)</span>
             <span class="analysis-val" id="valCond">2.71</span>
           </div>
+        </div>
+      </section>
+
+      <!-- Export & Screenshot Guide Card -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Экспорт для статьи</span>
+        </div>
+        <div class="export-row">
+          <button class="btn btn-primary" id="btnExportPng">Сохранить PNG</button>
+          <button class="btn" id="btnToggleGuide">Как сделать скриншот</button>
+        </div>
+        <div class="guide-box" id="screenshotGuide">
+          <ol>
+            <li>Нажмите <strong>«Сохранить PNG»</strong>, чтобы скачать график с подписью матрицы A и det(A).</li>
+            <li>Включите режим <strong>«До | После»</strong> вверху, чтобы показать исходную сетку [−3, 3] и образ на одном кадре.</li>
+            <li>Для скриншота всего окна с расчётами используйте <strong>Win + Shift + S</strong> (Windows) или <strong>Cmd + Shift + 4</strong> (macOS).</li>
+          </ol>
         </div>
       </section>
     </aside>
@@ -858,9 +1035,12 @@
         offsetX: 0,
         offsetY: 0,
         // Options
+        theme: 'dark', // 'dark' | 'gray'
+        viewMode: 'overlay', // 'overlay' | 'split'
         snap: true,
         showGrid: true,
         showOrigGrid: true,
+        showOrigBasis: true,
         showEigen: true,
         showSVD: false,
         showVec: true,
@@ -893,13 +1073,19 @@
       const btnIdentity = document.getElementById('btnIdentity');
       const btnInverse = document.getElementById('btnInverse');
       const btnSquare = document.getElementById('btnSquare');
+      const btnViewMode = document.getElementById('btnViewMode');
+      const btnTheme = document.getElementById('btnTheme');
       const btnZoomIn = document.getElementById('btnZoomIn');
       const btnZoomOut = document.getElementById('btnZoomOut');
       const btnResetView = document.getElementById('btnResetView');
+      const btnExportPng = document.getElementById('btnExportPng');
+      const btnToggleGuide = document.getElementById('btnToggleGuide');
+      const screenshotGuide = document.getElementById('screenshotGuide');
 
       const chkSnap = document.getElementById('chkSnap');
       const chkGrid = document.getElementById('chkGrid');
       const chkOrigGrid = document.getElementById('chkOrigGrid');
+      const chkOrigBasis = document.getElementById('chkOrigBasis');
       const chkEigen = document.getElementById('chkEigen');
       const chkSVD = document.getElementById('chkSVD');
       const chkVec = document.getElementById('chkVec');
@@ -907,6 +1093,7 @@
       const valDet = document.getElementById('valDet');
       const valTrace = document.getElementById('valTrace');
       const valRank = document.getElementById('valRank');
+      const degenerateFlag = document.getElementById('degenerateFlag');
       const detMeaning = document.getElementById('detMeaning');
       const valEigen = document.getElementById('valEigen');
       const valEigenVecs = document.getElementById('valEigenVecs');
@@ -947,22 +1134,30 @@
         };
       }
 
-      // Coordinate conversions (World <-> Screen CSS pixels)
-      function worldToScreen(wx, wy) {
+      // Active transform plane viewport (full canvas in overlay mode, right half in split mode)
+      function getTransformViewport() {
         const w = canvas.clientWidth;
         const h = canvas.clientHeight;
+        if (state.viewMode === 'split') {
+          return { x: w / 2, y: 0, w: w / 2, h };
+        }
+        return { x: 0, y: 0, w, h };
+      }
+
+      // Coordinate conversions (World <-> Screen CSS pixels)
+      function worldToScreen(wx, wy, vp) {
+        const v = vp || getTransformViewport();
         return {
-          x: w / 2 + state.offsetX + wx * state.scale,
-          y: h / 2 + state.offsetY - wy * state.scale
+          x: v.x + v.w / 2 + state.offsetX + wx * state.scale,
+          y: v.y + v.h / 2 + state.offsetY - wy * state.scale
         };
       }
 
-      function screenToWorld(sx, sy) {
-        const w = canvas.clientWidth;
-        const h = canvas.clientHeight;
+      function screenToWorld(sx, sy, vp) {
+        const v = vp || getTransformViewport();
         return {
-          x: (sx - w / 2 - state.offsetX) / state.scale,
-          y: -(sy - h / 2 - state.offsetY) / state.scale
+          x: (sx - (v.x + v.w / 2) - state.offsetX) / state.scale,
+          y: -(sy - (v.y + v.h / 2) - state.offsetY) / state.scale
         };
       }
 
@@ -1066,9 +1261,11 @@
         const m = getCurrentMatrix();
 
         // Determinant styling & geometric explanation
+        const isDegenerate = Math.abs(an.det) < 1e-6;
+        degenerateFlag.classList.toggle('visible', isDegenerate);
         valDet.textContent = fmt(an.det);
         valDet.classList.remove('det-pos', 'det-neg', 'det-zero');
-        if (Math.abs(an.det) < 1e-6) {
+        if (isDegenerate) {
           valDet.classList.add('det-zero');
           detMeaning.textContent = an.rank === 0
             ? 'Вырожденная нулевая матрица: всё пространство сжимается в точку (0, 0).'
@@ -1192,6 +1389,116 @@
         ctx.restore();
       }
 
+      function getCanvasPalette() {
+        if (state.theme === 'gray') {
+          return {
+            bg: '#282c33',
+            axis: 'rgba(209, 213, 219, 0.36)',
+            grid: 'rgba(209, 213, 219, 0.11)',
+            tick: 'rgba(209, 213, 219, 0.62)',
+            tAxis: 'rgba(96, 165, 250, 0.78)',
+            tGrid: 'rgba(96, 165, 250, 0.25)',
+            divider: 'rgba(156, 163, 175, 0.4)',
+            badgeBg: 'rgba(48, 52, 59, 0.88)',
+            badgeText: '#f1f3f5'
+          };
+        }
+        return {
+          bg: '#0c1224',
+          axis: 'rgba(148, 163, 184, 0.32)',
+          grid: 'rgba(148, 163, 184, 0.08)',
+          tick: 'rgba(148, 163, 184, 0.55)',
+          tAxis: 'rgba(56, 189, 248, 0.72)',
+          tGrid: 'rgba(56, 189, 248, 0.22)',
+          divider: 'rgba(56, 189, 248, 0.28)',
+          badgeBg: 'rgba(17, 24, 44, 0.86)',
+          badgeText: '#e6edf7'
+        };
+      }
+
+      function drawStaticGrid(vp, pal, highlightBox3) {
+        const origin = worldToScreen(0, 0, vp);
+        const tl = screenToWorld(vp.x, vp.y, vp);
+        const br = screenToWorld(vp.x + vp.w, vp.y + vp.h, vp);
+        const minX = Math.floor(tl.x) - 2;
+        const maxX = Math.ceil(br.x) + 2;
+        const minY = Math.floor(br.y) - 2;
+        const maxY = Math.ceil(tl.y) + 2;
+
+        ctx.save();
+        ctx.lineWidth = 1;
+        for (let x = minX; x <= maxX; x++) {
+          const p = worldToScreen(x, 0, vp);
+          const inRange3 = highlightBox3 && x >= -3 && x <= 3;
+          ctx.strokeStyle = x === 0 ? pal.axis : inRange3 ? pal.tGrid : pal.grid;
+          ctx.beginPath();
+          ctx.moveTo(p.x, vp.y);
+          ctx.lineTo(p.x, vp.y + vp.h);
+          ctx.stroke();
+        }
+        for (let y = minY; y <= maxY; y++) {
+          const p = worldToScreen(0, y, vp);
+          const inRange3 = highlightBox3 && y >= -3 && y <= 3;
+          ctx.strokeStyle = y === 0 ? pal.axis : inRange3 ? pal.tGrid : pal.grid;
+          ctx.beginPath();
+          ctx.moveTo(vp.x, p.y);
+          ctx.lineTo(vp.x + vp.w, p.y);
+          ctx.stroke();
+        }
+
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = pal.tick;
+        const step = state.scale < 30 ? 2 : 1;
+        for (let x = minX; x <= maxX; x += step) {
+          if (x === 0) continue;
+          const p = worldToScreen(x, 0, vp);
+          if (p.x > vp.x + 18 && p.x < vp.x + vp.w - 18) {
+            ctx.fillText(String(x), p.x + 3, Math.min(Math.max(origin.y + 13, vp.y + 16), vp.y + vp.h - 8));
+          }
+        }
+        for (let y = minY; y <= maxY; y += step) {
+          if (y === 0) continue;
+          const p = worldToScreen(0, y, vp);
+          if (p.y > vp.y + 18 && p.y < vp.y + vp.h - 18) {
+            ctx.fillText(String(y), Math.min(Math.max(origin.x + 6, vp.x + 8), vp.x + vp.w - 28), p.y - 4);
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawOriginalBasis(vp, dashed) {
+        const origin = worldToScreen(0, 0, vp);
+        const e1 = worldToScreen(1, 0, vp);
+        const e2 = worldToScreen(0, 1, vp);
+        drawArrow(origin.x, origin.y, e1.x, e1.y, dashed ? 'rgba(16, 185, 129, 0.55)' : '#10b981', dashed ? 2.2 : 3.2, dashed, dashed ? 9 : 11);
+        drawArrow(origin.x, origin.y, e2.x, e2.y, dashed ? 'rgba(244, 63, 94, 0.55)' : '#f43f5e', dashed ? 2.2 : 3.2, dashed, dashed ? 9 : 11);
+        ctx.save();
+        ctx.font = '700 11.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = dashed ? 'rgba(16, 185, 129, 0.8)' : '#10b981';
+        ctx.fillText('e₁(1,0)', e1.x + 6, e1.y + 15);
+        ctx.fillStyle = dashed ? 'rgba(244, 63, 94, 0.8)' : '#f43f5e';
+        ctx.fillText('e₂(0,1)', e2.x + 8, e2.y - 6);
+        ctx.restore();
+      }
+
+      function drawPaneBadge(vp, text, pal) {
+        ctx.save();
+        ctx.font = '600 12px "Inter", sans-serif';
+        const tw = ctx.measureText(text).width;
+        const bx = vp.x + 14;
+        const by = 68;
+        ctx.fillStyle = pal.badgeBg;
+        ctx.strokeStyle = pal.divider;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, tw + 20, 26, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = pal.badgeText;
+        ctx.fillText(text, bx + 10, by + 17);
+        ctx.restore();
+      }
+
       // Main Render
       function render() {
         const w = canvas.clientWidth;
@@ -1200,57 +1507,82 @@
 
         ctx.clearRect(0, 0, w, h);
 
+        const pal = getCanvasPalette();
         const m = getCurrentMatrix();
-        const origin = worldToScreen(0, 0);
+        const vp = getTransformViewport();
 
-        // Determine visible world bounds
-        const tl = screenToWorld(0, 0);
-        const br = screenToWorld(w, h);
-        const minX = Math.floor(tl.x) - 2;
-        const maxX = Math.ceil(br.x) + 2;
-        const minY = Math.floor(br.y) - 2;
-        const maxY = Math.ceil(tl.y) + 2;
+        // If Split Mode ("До | После"), render "До" on left half
+        if (state.viewMode === 'split') {
+          const leftVp = { x: 0, y: 0, w: w / 2, h };
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(leftVp.x, leftVp.y, leftVp.w, leftVp.h);
+          ctx.clip();
+
+          drawStaticGrid(leftVp, pal, true);
+
+          // Highlight [-3, 3] domain box
+          const b1 = worldToScreen(-3, 3, leftVp);
+          const b2 = worldToScreen(3, -3, leftVp);
+          ctx.save();
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+          ctx.setLineDash([5, 5]);
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(b1.x, b1.y, b2.x - b1.x, b2.y - b1.y);
+          ctx.restore();
+
+          // Unit square "До"
+          const sqPts = [[0, 0], [1, 0], [1, 1], [0, 1]];
+          ctx.save();
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          sqPts.forEach(([x, y], idx) => {
+            const p = worldToScreen(x, y, leftVp);
+            if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // Original basis e1, e2
+          drawOriginalBasis(leftVp, false);
+
+          // Original test vector v
+          if (state.showVec) {
+            const lo = worldToScreen(0, 0, leftVp);
+            const lv = worldToScreen(state.vx, state.vy, leftVp);
+            drawArrow(lo.x, lo.y, lv.x, lv.y, '#f59e0b', 2.6, false, 10);
+          }
+
+          const lo = worldToScreen(0, 0, leftVp);
+          ctx.beginPath();
+          ctx.arc(lo.x, lo.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = pal.badgeText;
+          ctx.fill();
+
+          drawPaneBadge(leftVp, 'До: сетка [−3, 3], единичный квадрат, e₁, e₂', pal);
+          ctx.restore();
+
+          // Clip right half for "После"
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(vp.x, vp.y, vp.w, vp.h);
+          ctx.clip();
+        }
+
+        const origin = worldToScreen(0, 0, vp);
 
         // 1. Original Static Reference Grid
         if (state.showOrigGrid) {
-          ctx.save();
-          ctx.lineWidth = 1;
-          for (let x = minX; x <= maxX; x++) {
-            const p = worldToScreen(x, 0);
-            ctx.strokeStyle = x === 0 ? 'rgba(148, 163, 184, 0.32)' : 'rgba(148, 163, 184, 0.08)';
-            ctx.beginPath();
-            ctx.moveTo(p.x, 0);
-            ctx.lineTo(p.x, h);
-            ctx.stroke();
-          }
-          for (let y = minY; y <= maxY; y++) {
-            const p = worldToScreen(0, y);
-            ctx.strokeStyle = y === 0 ? 'rgba(148, 163, 184, 0.32)' : 'rgba(148, 163, 184, 0.08)';
-            ctx.beginPath();
-            ctx.moveTo(0, p.y);
-            ctx.lineTo(w, p.y);
-            ctx.stroke();
-          }
+          drawStaticGrid(vp, pal, false);
+        }
 
-          // Subtle numeric tick labels on original axes
-          ctx.font = '500 11px "JetBrains Mono", monospace';
-          ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
-          const step = state.scale < 30 ? 2 : 1;
-          for (let x = minX; x <= maxX; x += step) {
-            if (x === 0) continue;
-            const p = worldToScreen(x, 0);
-            if (p.x > 20 && p.x < w - 20) {
-              ctx.fillText(String(x), p.x + 3, Math.min(Math.max(origin.y + 13, 16), h - 8));
-            }
-          }
-          for (let y = minY; y <= maxY; y += step) {
-            if (y === 0) continue;
-            const p = worldToScreen(0, y);
-            if (p.y > 20 && p.y < h - 20) {
-              ctx.fillText(String(y), Math.min(Math.max(origin.x + 6, 8), w - 28), p.y - 4);
-            }
-          }
-          ctx.restore();
+        // 1b. Original Basis Vectors e1, e2 (in overlay mode)
+        if (state.showOrigBasis && state.viewMode === 'overlay') {
+          drawOriginalBasis(vp, true);
         }
 
         // 2. Transformed Grid T(Z^2)
@@ -1259,9 +1591,7 @@
           ctx.save();
           for (let k = -gridRange; k <= gridRange; k++) {
             const isAxis = k === 0;
-            ctx.strokeStyle = isAxis
-              ? 'rgba(56, 189, 248, 0.72)'
-              : 'rgba(56, 189, 248, 0.22)';
+            ctx.strokeStyle = isAxis ? pal.tAxis : pal.tGrid;
             ctx.lineWidth = isAxis ? 1.8 : 1;
 
             // Vertical line x = k transformed
@@ -1509,9 +1839,24 @@
         ctx.save();
         ctx.beginPath();
         ctx.arc(origin.x, origin.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = '#e6edf7';
+        ctx.fillStyle = pal.badgeText;
         ctx.fill();
         ctx.restore();
+
+        if (state.viewMode === 'split') {
+          drawPaneBadge(vp, 'После: образы под действием A', pal);
+          ctx.restore();
+
+          // Vertical split divider
+          ctx.save();
+          ctx.strokeStyle = pal.divider;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(w / 2, 0);
+          ctx.lineTo(w / 2, h);
+          ctx.stroke();
+          ctx.restore();
+        }
       }
 
       // Canvas HiDPI resize
@@ -1794,6 +2139,10 @@
 
       // Presets
       const PRESETS = {
+        rot90: { a: 0, b: -1, c: 1, d: 0, label: 'Поворот на 90°' },
+        scaleX2: { a: 2, b: 0, c: 0, d: 1, label: 'Растяжение по оси X в 2 раза' },
+        shear1: { a: 1, b: 1, c: 0, d: 1, label: 'Сдвиг (shear): x′ = x + y, y′ = y' },
+        degenerate: { a: 1, b: 1, c: 1, d: 1, label: 'Вырождение (det = 0): всё сжимается в прямую' },
         rot45: { a: 0.707, b: -0.707, c: 0.707, d: 0.707, label: 'Поворот на 45°' },
         shear: { a: 1, b: 1.5, c: 0, d: 1, label: 'Горизонтальный сдвиг' },
         reflect: { a: 1, b: 0, c: 0, d: -1, label: 'Отражение относительно оси OX' },
@@ -1829,10 +2178,83 @@
         });
       });
 
+      // Theme switcher (Dark <-> Gray)
+      function applyTheme(theme) {
+        state.theme = theme === 'gray' ? 'gray' : 'dark';
+        document.body.classList.toggle('theme-gray', state.theme === 'gray');
+        btnTheme.textContent = state.theme === 'gray' ? 'Тёмная тема' : 'Серая тема';
+        btnTheme.classList.toggle('active', state.theme === 'gray');
+        try {
+          localStorage.setItem('linviz_theme', state.theme);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        render();
+      }
+
+      btnTheme.addEventListener('click', () => {
+        applyTheme(state.theme === 'gray' ? 'dark' : 'gray');
+        showToast(state.theme === 'gray' ? 'Включена серая тема' : 'Включена тёмная тема');
+      });
+
+      // View mode switcher (Overlay <-> Split "До | После")
+      btnViewMode.addEventListener('click', () => {
+        state.viewMode = state.viewMode === 'overlay' ? 'split' : 'overlay';
+        btnViewMode.classList.toggle('active', state.viewMode === 'split');
+        btnViewMode.textContent = state.viewMode === 'split' ? 'Наложение' : 'До | После';
+        if (state.viewMode === 'split') {
+          state.scale = Math.min(state.scale, 52);
+          state.offsetX = 0;
+          state.offsetY = 0;
+          showToast('Режим «До | После» (слева исходная сетка [−3, 3])');
+        } else {
+          state.scale = 68;
+          state.offsetX = 0;
+          state.offsetY = 0;
+          showToast('Режим наложения на одной плоскости');
+        }
+        render();
+      });
+
+      // Export PNG with background & formula caption
+      btnExportPng.addEventListener('click', () => {
+        const pal = getCanvasPalette();
+        const an = analyzeMatrix(state.a, state.b, state.c, state.d);
+        const capH = 44;
+        const out = document.createElement('canvas');
+        out.width = canvas.width;
+        out.height = canvas.height + capH;
+        const octx = out.getContext('2d');
+        octx.fillStyle = pal.bg;
+        octx.fillRect(0, 0, out.width, out.height);
+        octx.drawImage(canvas, 0, 0);
+
+        // Footer caption strip
+        octx.fillStyle = state.theme === 'gray' ? '#30343b' : '#11182c';
+        octx.fillRect(0, canvas.height, out.width, capH);
+        octx.fillStyle = pal.badgeText;
+        octx.font = '600 15px "JetBrains Mono", monospace';
+        const degText = Math.abs(an.det) < 1e-6 ? '  |  ВЫРОЖДЕННОЕ (det = 0)' : '';
+        const summary = `A = [[${fmt(state.a)}, ${fmt(state.b)}], [${fmt(state.c)}, ${fmt(state.d)}]]  |  det(A) = ${fmt(an.det)}  |  rank = ${an.rank}${degText}`;
+        octx.fillText(summary, 16, canvas.height + 27);
+
+        const link = document.createElement('a');
+        link.download = `linear_transform_${fmt(state.a)}_${fmt(state.b)}_${fmt(state.c)}_${fmt(state.d)}.png`;
+        link.href = out.toDataURL('image/png');
+        link.click();
+        showToast('Скриншот PNG сохранён');
+      });
+
+      btnToggleGuide.addEventListener('click', () => {
+        const open = screenshotGuide.classList.toggle('open');
+        btnToggleGuide.textContent = open ? 'Скрыть инструкцию' : 'Как сделать скриншот';
+      });
+
       // Layer toggles
       chkSnap.addEventListener('change', () => { state.snap = chkSnap.checked; });
       chkGrid.addEventListener('change', () => { state.showGrid = chkGrid.checked; render(); });
       chkOrigGrid.addEventListener('change', () => { state.showOrigGrid = chkOrigGrid.checked; render(); });
+      chkOrigBasis.addEventListener('change', () => { state.showOrigBasis = chkOrigBasis.checked; render(); });
       chkEigen.addEventListener('change', () => { state.showEigen = chkEigen.checked; render(); });
       chkSVD.addEventListener('change', () => { state.showSVD = chkSVD.checked; render(); });
       chkVec.addEventListener('change', () => { state.showVec = chkVec.checked; render(); });
@@ -1854,6 +2276,12 @@
       // Init
       window.addEventListener('resize', resizeCanvas);
       window.addEventListener('load', () => {
+        try {
+          const saved = localStorage.getItem('linviz_theme');
+          if (saved === 'gray') applyTheme('gray');
+        } catch (err) {
+          // Ignore storage restrictions
+        }
         syncInputsFromState();
         updateReadouts();
         resizeCanvas();
